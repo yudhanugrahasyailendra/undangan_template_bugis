@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan – Bugis Sulawesi Selatan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /* ─── ROOT TOKENS ─── */
+  :root {
+    --gold:        #C9A227;
+    --gold-light:  #E8C84A;
+    --gold-pale:   #F5E9B8;
+    --maroon:      #6B1414;
+    --maroon-deep: #3D0B0B;
+    --ivory:       #FAF3E0;
+    --ivory-dark:  #F0E6C8;
+    --brown:       #2C1810;
+    --bronze:      #8B6914;
+    --white:       #FFFDF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--maroon-deep);
+    font-family: 'Nunito', sans-serif;
+    color: var(--brown);
+    overflow-x: hidden;
+  }
+
+  /* ─── LIPA' SABBE PATTERN (SVG background) ─── */
+  .lipa-bg {
+    background-color: var(--maroon-deep);
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 12px,
+        rgba(201,162,39,0.12) 12px,
+        rgba(201,162,39,0.12) 14px
+      ),
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 12px,
+        rgba(201,162,39,0.10) 12px,
+        rgba(201,162,39,0.10) 14px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 28px,
+        rgba(201,162,39,0.07) 28px,
+        rgba(201,162,39,0.07) 30px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 28px,
+        rgba(201,162,39,0.07) 28px,
+        rgba(201,162,39,0.07) 30px
+      );
+  }
+
+  /* ─── WRAPPER ─── */
+  .invitation {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--ivory);
+    position: relative;
+    box-shadow: 0 0 60px rgba(0,0,0,0.6);
+  }
+
+  /* ─── ORNAMENTAL BORDER FRAME ─── */
+  .border-frame {
+    position: absolute;
+    inset: 12px;
+    border: 1.5px solid var(--gold);
+    pointer-events: none;
+    z-index: 10;
+  }
+  .border-frame::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 0.5px solid rgba(201,162,39,0.4);
+  }
+  /* Corner ornaments */
+  .corner { position: absolute; width: 28px; height: 28px; }
+  .corner svg { width: 100%; height: 100%; }
+  .corner.tl { top: -1px; left: -1px; }
+  .corner.tr { top: -1px; right: -1px; transform: scaleX(-1); }
+  .corner.bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+  .corner.br { bottom: -1px; right: -1px; transform: scale(-1); }
+
+  /* ─── SECTION BASE ─── */
+  section { position: relative; }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 32px;
+    margin: 4px 0;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ─── 1. COVER ─── */
+  #cover {
+    background: var(--maroon-deep);
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(201,162,39,0.08) 10px, rgba(201,162,39,0.08) 12px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(201,162,39,0.08) 10px, rgba(201,162,39,0.08) 12px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(107,20,20,0.6) 0%, transparent 70%);
+  }
+
+  .cover-content { position: relative; z-index: 2; }
+
+  .bismillah {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    opacity: 0.9;
+  }
+
+  .cover-ornament-top {
+    margin-bottom: 20px;
+  }
+  .cover-ornament-top svg {
+    width: 180px;
+    height: auto;
+    opacity: 0.85;
+  }
+
+  .cover-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 14px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .cover-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    color: var(--white);
+    line-height: 1.2;
+    text-shadow: 0 2px 20px rgba(201,162,39,0.4);
+    margin-bottom: 10px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 32px;
+  }
+
+  .cover-date-badge {
+    display: inline-block;
+    border: 1px solid var(--gold);
+    padding: 10px 28px;
+    color: var(--gold-pale);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    margin-top: 10px;
+    position: relative;
+  }
+  .cover-date-badge::before,
+  .cover-date-badge::after {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 7px;
+  }
+  .cover-date-badge::before { left: -10px; }
+  .cover-date-badge::after  { right: -10px; }
+
+  .cover-scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(201,162,39,0.6);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    z-index: 2;
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%,100% { transform: translateX(-50%) translateY(0); }
+    50%      { transform: translateX(-50%) translateY(6px); }
+  }
+
+  /* ─── 2. COUPLE NAMES ─── */
+  #couple {
+    background: var(--ivory);
+    padding: 64px 32px 48px;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--bronze);
+    font-weight: 600;
+    margin-bottom: 20px;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .couple-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .person-photo {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    object-fit: cover;
+    background: var(--ivory-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px var(--gold);
+  }
+  .photo-placeholder {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--ivory-dark), var(--gold-pale));
+    display: flex; align-items: center; justify-content: center;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 6px var(--ivory), 0 0 0 7px rgba(201,162,39,0.4);
+    color: var(--bronze);
+    font-size: 32px;
+  }
+
+  .person-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: var(--maroon);
+    line-height: 1;
+  }
+
+  .person-full {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--bronze);
+    letter-spacing: 1px;
+    margin-top: -4px;
+  }
+
+  .person-parents {
+    font-size: 11.5px;
+    color: #7a5c3a;
+    line-height: 1.7;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 400;
+    max-width: 200px;
+    text-align: center;
+  }
+
+  .couple-ampersand {
+    font-family: 'Great Vibes', cursive;
+    font-size: 64px;
+    color: var(--gold);
+    line-height: 1;
+    margin: 0;
+    text-shadow: 0 2px 8px rgba(107,20,20,0.15);
+  }
+
+  /* ─── 3. WAKTU & TEMPAT ─── */
+  #datetime {
+    background: var(--maroon);
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(201,162,39,0.06) 8px, rgba(201,162,39,0.06) 10px),
+      repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(201,162,39,0.06) 8px, rgba(201,162,39,0.06) 10px);
+    padding: 56px 32px;
+    text-align: center;
+    color: var(--ivory);
+  }
+
+  #datetime .section-eyebrow {
+    color: var(--gold-light);
+    opacity: 0.8;
+  }
+
+  .datetime-grid {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 0;
+    margin: 28px 0;
+  }
+
+  .datetime-sep {
+    background: rgba(201,162,39,0.3);
+  }
+
+  .dt-block { padding: 8px 16px; }
+
+  .dt-icon {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--gold);
+  }
+
+  .dt-label {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .dt-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--ivory);
+  }
+
+  .dt-sub {
+    font-size: 11px;
+    color: rgba(250,243,224,0.65);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  .akad-resepsi {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .event-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 2px;
+    padding: 18px 12px;
+  }
+
+  .event-type {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .event-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--ivory);
+  }
+
+  /* ─── 4. COUNTDOWN ─── */
+  #countdown {
+    background: var(--ivory-dark);
+    padding: 52px 32px;
+    text-align: center;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .cd-block {
+    background: var(--maroon);
+    border: 1px solid var(--gold);
+    width: 72px;
+    padding: 16px 8px 12px;
+    position: relative;
+  }
+  .cd-block::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; right: -4px;
+    width: 100%; height: 100%;
+    border: 1px solid rgba(201,162,39,0.25);
+    z-index: 0;
+  }
+
+  .cd-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cd-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(250,243,224,0.65);
+    margin-top: 6px;
+    display: block;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+  }
+
+  /* ─── 5. DOA ─── */
+  #doa {
+    background: var(--ivory);
+    padding: 56px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #doa::before {
+    content: '❧';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 120px;
+    color: rgba(201,162,39,0.06);
+    pointer-events: none;
+  }
+
+  .arabic-text {
+    font-size: 26px;
+    color: var(--maroon);
+    line-height: 1.8;
+    direction: rtl;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .doa-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--maroon);
+    line-height: 2;
+    margin-bottom: 20px;
+  }
+
+  .doa-translation {
+    font-size: 12px;
+    color: #8a6b45;
+    line-height: 1.9;
+    font-style: italic;
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+    text-align: left;
+    margin: 0 auto;
+    max-width: 340px;
+  }
+
+  /* ─── 6. LOKASI / MAPS ─── */
+  #lokasi {
+    background: var(--maroon-deep);
+    padding: 56px 32px;
+    text-align: center;
+  }
+
+  #lokasi .section-eyebrow { color: var(--gold-light); opacity: 0.8; }
+
+  .venue-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ivory);
+    margin: 12px 0 6px;
+  }
+
+  .venue-address {
+    font-size: 12.5px;
+    color: rgba(250,243,224,0.65);
+    line-height: 1.8;
+    margin-bottom: 24px;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .maps-frame {
+    width: 100%;
+    border: 1px solid rgba(201,162,39,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    background: #1a0a0a;
+    position: relative;
+    height: 220px;
+  }
+  .maps-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    filter: grayscale(30%) sepia(20%);
+  }
+  .maps-frame .maps-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--gold);
+    font-size: 14px;
+    gap: 10px;
+    background: rgba(61,11,11,0.6);
+  }
+  .maps-placeholder .map-icon { font-size: 36px; }
+
+  .btn-maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    background: transparent;
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 28px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+  .btn-maps:hover {
+    background: var(--gold);
+    color: var(--maroon-deep);
+  }
+
+  /* ─── 7. RSVP ─── */
+  #rsvp {
+    background: var(--ivory);
+    padding: 56px 32px 72px;
+    text-align: center;
+  }
+
+  .rsvp-desc {
+    font-size: 13px;
+    color: #7a5c3a;
+    line-height: 1.9;
+    margin-bottom: 32px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 360px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .form-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--bronze);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    border: 1px solid var(--gold);
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    border-bottom: 1.5px solid var(--gold);
+    background: transparent;
+    border-radius: 0;
+    padding: 10px 0;
+    font-size: 13px;
+    font-family: 'Nunito', sans-serif;
+    color: var(--brown);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-bottom-color: var(--maroon);
+  }
+  .form-textarea {
+    resize: none;
+    border: 1px solid rgba(201,162,39,0.4);
+    padding: 12px;
+    background: rgba(201,162,39,0.04);
+    min-height: 80px;
+  }
+
+  .attendance-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .att-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(201,162,39,0.5);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--brown);
+    position: relative;
+  }
+  .att-option input[type="radio"] { display: none; }
+  .att-option .radio-dot {
+    width: 14px; height: 14px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .att-option input:checked ~ .radio-dot::after {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    background: var(--maroon);
+    border-radius: 50%;
+  }
+  .att-option:has(input:checked) {
+    background: var(--gold-pale);
+    border-color: var(--gold);
+  }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--maroon);
+    border: none;
+    color: var(--gold-pale);
+    padding: 16px;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-submit::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--gold);
+  }
+  .btn-submit:hover {
+    background: var(--maroon-deep);
+    color: var(--gold-light);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--maroon-deep);
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 8px, rgba(201,162,39,0.06) 8px, rgba(201,162,39,0.06) 10px);
+    padding: 40px 32px;
+    text-align: center;
+    color: rgba(250,243,224,0.5);
+    font-size: 11px;
+    line-height: 2;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+  footer .footer-gold {
+    color: var(--gold);
+    font-size: 22px;
+    display: block;
+    margin-bottom: 12px;
+    font-style: normal;
+    font-family: 'Great Vibes', cursive;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── PAGE BACKGROUND ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--maroon-deep);
+    background-image:
+      repeating-linear-gradient(45deg, transparent, transparent 12px, rgba(201,162,39,0.06) 12px, rgba(201,162,39,0.06) 14px),
+      repeating-linear-gradient(-45deg, transparent, transparent 12px, rgba(201,162,39,0.06) 12px, rgba(201,162,39,0.06) 14px);
+  }
+</style>
+</head>
+<body class="lipa-bg">
+
+<div class="invitation">
+
+  <!-- ══ 1. COVER ══ -->
+  <section id="cover">
+    <div class="cover-content">
+      <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+
+      <!-- Sulawesi/Bugis ornament SVG -->
+      <div class="cover-ornament-top">
+        <svg viewBox="0 0 220 90" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <!-- Lipa' Sabbe geometric diamond chain -->
+          <line x1="10" y1="45" x2="210" y2="45" stroke="#C9A227" stroke-width="0.5" stroke-dasharray="2,4"/>
+          <polygon points="110,10 130,45 110,80 90,45" fill="none" stroke="#C9A227" stroke-width="1"/>
+          <polygon points="110,20 124,45 110,70 96,45" fill="rgba(201,162,39,0.12)" stroke="#C9A227" stroke-width="0.5"/>
+          <!-- Left side motif -->
+          <polygon points="50,30 64,45 50,60 36,45" fill="none" stroke="#C9A227" stroke-width="0.8"/>
+          <polygon points="50,38 57,45 50,52 43,45" fill="rgba(201,162,39,0.2)" stroke="none"/>
+          <!-- Right side motif -->
+          <polygon points="170,30 184,45 170,60 156,45" fill="none" stroke="#C9A227" stroke-width="0.8"/>
+          <polygon points="170,38 177,45 170,52 163,45" fill="rgba(201,162,39,0.2)" stroke="none"/>
+          <!-- Decorative dots -->
+          <circle cx="10" cy="45" r="2" fill="#C9A227"/>
+          <circle cx="210" cy="45" r="2" fill="#C9A227"/>
+          <circle cx="80" cy="45" r="1.5" fill="rgba(201,162,39,0.5)"/>
+          <circle cx="140" cy="45" r="1.5" fill="rgba(201,162,39,0.5)"/>
+        </svg>
+      </div>
+
+      <p class="cover-label">Undangan Pernikahan</p>
+
+      <h1 class="cover-title">Mappabotting</h1>
+      <p class="cover-subtitle">Walimatul 'Ursy</p>
+
+      <div class="divider" style="padding:0 0; justify-content:center; gap:12px; margin:20px 0;">
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.4);display:inline-block;"></span>
+        <span style="color:var(--gold);font-size:10px;">◆</span>
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.4);display:inline-block;"></span>
+      </div>
+
+      <p style="font-family:'Playfair Display',serif;font-style:italic;color:rgba(250,243,224,0.7);font-size:13px;line-height:1.9;max-width:280px;margin:0 auto 28px;">
+        Dengan penuh kebahagiaan dan rasa syukur,<br>
+        kami mengundang Bapak/Ibu/Saudara/i<br>
+        untuk hadir menyaksikan pernikahan kami
+      </p>
+
+      <div class="cover-date-badge">Sabtu, 14 Februari 2026</div>
+    </div>
+    <p class="cover-scroll-hint">▼ &nbsp; Gulir ke bawah</p>
+  </section>
+
+  <!-- ══ 2. NAMA MEMPELAI ══ -->
+  <section id="couple">
+    <div class="fade-up">
+      <p class="section-eyebrow">Mempelai</p>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+      <div class="couple-wrap" style="margin-top:32px;">
+        <!-- Pria -->
+        <div class="person">
+          <div class="photo-placeholder">👤</div>
+          <h2 class="person-name">Ahmad Firdaus</h2>
+          <p class="person-full">Ahmad Firdaus bin H. Abdullah Syam</p>
+          <p class="person-parents">
+            Putra pertama dari<br>
+            Bapak H. Abdullah Syam &amp; Ibu Hj. Rahmawati<br>
+            <em style="font-size:10.5px;color:#a07848;">Kel. Bontobaru, Kab. Bone</em>
+          </p>
+        </div>
+
+        <p class="couple-ampersand">&amp;</p>
+
+        <!-- Wanita -->
+        <div class="person">
+          <div class="photo-placeholder">👤</div>
+          <h2 class="person-name">Nur Aisyah</h2>
+          <p class="person-full">Nur Aisyah binti Drs. H. Muh. Saleh</p>
+          <p class="person-parents">
+            Putri kedua dari<br>
+            Bapak Drs. H. Muh. Saleh &amp; Ibu Hj. Suriani<br>
+            <em style="font-size:10.5px;color:#a07848;">Kel. Massepe, Kab. Sidrap</em>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 3. WAKTU & TEMPAT ══ -->
+  <section id="datetime">
+    <div class="fade-up">
+      <p class="section-eyebrow">Waktu &amp; Tempat</p>
+      <div class="divider" style="justify-content:center;padding:0;gap:12px;margin:8px 0 0;">
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.3);display:inline-block;"></span>
+        <span style="color:var(--gold);font-size:10px;">◆</span>
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.3);display:inline-block;"></span>
+      </div>
+
+      <div class="datetime-grid" style="margin-top:28px;">
+        <div class="dt-block">
+          <div class="dt-icon">📅</div>
+          <div class="dt-label">Tanggal</div>
+          <div class="dt-value">Sabtu<br>14 Feb 2026</div>
+          <div class="dt-sub">14 Sya'ban 1447 H</div>
+        </div>
+        <div class="datetime-sep"></div>
+        <div class="dt-block">
+          <div class="dt-icon">📍</div>
+          <div class="dt-label">Tempat</div>
+          <div class="dt-value">Gedung Graha<br>Sawerigading</div>
+          <div class="dt-sub">Jl. Andi Pangeran<br>Makassar</div>
+        </div>
+      </div>
+
+      <div class="akad-resepsi">
+        <div class="event-card">
+          <div class="event-type">◆ Akad Nikah</div>
+          <div class="event-time">08.00 – 10.00<br><span style="font-size:11px;opacity:0.6;">WITA</span></div>
+        </div>
+        <div class="event-card">
+          <div class="event-type">◆ Resepsi</div>
+          <div class="event-time">11.00 – 15.00<br><span style="font-size:11px;opacity:0.6;">WITA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 4. COUNTDOWN ══ -->
+  <section id="countdown">
+    <div class="fade-up">
+      <p class="section-eyebrow">Menghitung Hari</p>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+      <div class="countdown-grid">
+        <div class="cd-block">
+          <span class="cd-num" id="cd-days">00</span>
+          <span class="cd-label">Hari</span>
+        </div>
+        <div class="cd-block">
+          <span class="cd-num" id="cd-hours">00</span>
+          <span class="cd-label">Jam</span>
+        </div>
+        <div class="cd-block">
+          <span class="cd-num" id="cd-mins">00</span>
+          <span class="cd-label">Menit</span>
+        </div>
+        <div class="cd-block">
+          <span class="cd-num" id="cd-secs">00</span>
+          <span class="cd-label">Detik</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 5. DOA ══ -->
+  <section id="doa">
+    <div class="fade-up">
+      <p class="section-eyebrow">Kalimat Doa</p>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+      <p class="arabic-text" style="margin-top:28px;">
+        بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+      </p>
+
+      <p class="doa-text">
+        "Baarakallahu laka wa baaraka 'alaika<br>
+        wa jama'a bainakumaa fii khairin"
+      </p>
+
+      <blockquote class="doa-translation">
+        "Semoga Allah memberikan berkah kepadamu, semoga Allah melimpahkan berkah atasmu, dan semoga Allah menyatukan kalian berdua dalam kebaikan."
+        <br><br>
+        Kami memohon kepada Allah Ta'ala semoga pernikahan ini menjadi ikatan yang sakral, penuh cinta, dan membawa kebahagiaan dunia akhirat bagi kedua mempelai dan keluarga.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ══ 6. LOKASI ══ -->
+  <section id="lokasi">
+    <div class="fade-up">
+      <p class="section-eyebrow" style="color:rgba(201,162,39,0.75);">Lokasi Acara</p>
+      <div class="divider" style="padding:0;justify-content:center;gap:12px;margin:8px 0 0;">
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.3);display:inline-block;"></span>
+        <span style="color:var(--gold);font-size:10px;">◆</span>
+        <span style="width:40px;height:1px;background:rgba(201,162,39,0.3);display:inline-block;"></span>
+      </div>
+
+      <h3 class="venue-name" style="margin-top:20px;">Gedung Graha Sawerigading</h3>
+      <p class="venue-address">
+        Jl. Andi Pangeran Pettarani No. 68,<br>
+        Makassar, Sulawesi Selatan 90222
+      </p>
+
+      <!-- Ganti src iframe dengan embed Google Maps lokasi nyata -->
+      <div class="maps-frame">
+        <div class="maps-placeholder">
+          <span class="map-icon">🗺️</span>
+          <span style="font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">Google Maps</span>
+          <span style="font-size:11px;opacity:0.6;">Ganti dengan embed iframe Google Maps</span>
+        </div>
+        <!--
+          Contoh embed Google Maps:
+          <iframe
+            src="https://maps.google.com/maps?q=Makassar&output=embed"
+            allowfullscreen loading="lazy">
+          </iframe>
+        -->
+      </div>
+
+      <a href="https://maps.google.com/?q=Makassar+Sulawesi+Selatan" target="_blank" class="btn-maps">
+        📍 &nbsp; Buka di Google Maps
+      </a>
+    </div>
+  </section>
+
+  <!-- ══ 7. RSVP ══ -->
+  <section id="rsvp">
+    <div class="fade-up">
+      <p class="section-eyebrow">Konfirmasi Kehadiran</p>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+
+      <p class="rsvp-desc" style="margin-top:20px;">
+        Merupakan suatu kehormatan dan kebahagiaan apabila Bapak/Ibu/Saudara/i berkenan hadir dalam acara pernikahan kami.
+      </p>
+
+      <form class="rsvp-form" onsubmit="handleRSVP(event)">
+        <div>
+          <label class="form-label">Nama Lengkap</label>
+          <input type="text" class="form-input" placeholder="Masukkan nama Anda" required>
+        </div>
+
+        <div>
+          <label class="form-label">Nomor WhatsApp</label>
+          <input type="tel" class="form-input" placeholder="+62 812 xxxx xxxx">
+        </div>
+
+        <div>
+          <label class="form-label">Jumlah Tamu</label>
+          <select class="form-select">
+            <option value="">Pilih jumlah</option>
+            <option>1 orang</option>
+            <option>2 orang</option>
+            <option>3 orang</option>
+            <option>4+ orang</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="form-label">Konfirmasi Kehadiran</label>
+          <div class="attendance-options">
+            <label class="att-option">
+              <input type="radio" name="hadir" value="hadir">
+              <span class="radio-dot"></span>
+              ✅ Hadir
+            </label>
+            <label class="att-option">
+              <input type="radio" name="hadir" value="tidak">
+              <span class="radio-dot"></span>
+              ❌ Tidak Hadir
+            </label>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label">Ucapan &amp; Doa</label>
+          <textarea class="form-textarea" placeholder="Tuliskan ucapan selamat untuk kedua mempelai..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-gold">Ahmad &amp; Aisyah</span>
+    Kami yang berbahagia,<br>
+    <strong style="color:rgba(250,243,224,0.75);">Ahmad Firdaus &amp; Nur Aisyah</strong><br><br>
+    <span style="font-size:10px;letter-spacing:2px;font-style:normal;text-transform:uppercase;opacity:0.5;">
+      — Mappabotting ri Makassar —
+    </span>
+  </footer>
+
+</div><!-- end .invitation -->
+
+<!-- ══ SCRIPTS ══ -->
+<script>
+  /* ── Countdown ── */
+  const weddingDate = new Date('2026-02-14T08:00:00+08:00');
+
+  function updateCountdown() {
+    const now  = new Date();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      document.getElementById('cd-days').textContent  = '00';
+      document.getElementById('cd-hours').textContent = '00';
+      document.getElementById('cd-mins').textContent  = '00';
+      document.getElementById('cd-secs').textContent  = '00';
+      return;
+    }
+
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    const secs  = Math.floor((diff % 60000) / 1000);
+
+    document.getElementById('cd-days').textContent  = String(days).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(mins).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(secs).padStart(2,'0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ── Scroll Fade-Up ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  /* ── RSVP ── */
+  function handleRSVP(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ Terkirim – Jazakallah Khairan';
+    btn.style.background = '#2C7A1A';
+    btn.style.letterSpacing = '2px';
+    btn.disabled = true;
+
+    // Tambahkan integrasi backend/WhatsApp API di sini
+    setTimeout(() => {
+      btn.textContent = 'Kirim Konfirmasi';
+      btn.style.background = '';
+      btn.style.letterSpacing = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 4000);
+  }
+
+  /* ── Radio label click ── */
+  document.querySelectorAll('.att-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      opt.querySelector('input[type="radio"]').checked = true;
+    });
+  });
+</script>
+
+</body>
+</html>
